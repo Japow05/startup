@@ -16,4 +16,5 @@ export function About() {
             </p>
         </main>
     )
-}
+} //Gonna be so real, if it ain't broke, don't fix it. I don't wanna change this page because it's just fine as is rn.
+// If I find that I need to change it later, I'll do it later, but for now it'll be this
