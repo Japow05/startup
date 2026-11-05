@@ -31,7 +31,7 @@ export function Players(props) {
         for (const [i, event] of events.entries()) {
             let message = 'unknown';
             if (event.type === GameEvent.End) {
-                message = `finished with a time of ${event.value.time} (difficulty ${event.value.diff})`;
+                message = `finished with a time of ${event.value.time} (Difficulty ${event.value.diff})`;
             }
             else if (event.type === GameEvent.Start) {
                 message = `started a new game`;

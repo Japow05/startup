@@ -33,3 +33,8 @@
     margin-right: auto;
 }
 
+.game {
+    position: absolute;
+    top: 25vh;
+}
+

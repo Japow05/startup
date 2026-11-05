@@ -18,10 +18,10 @@ class GameEventNotifier {
 
     constructor() {
         setInterval(() => {
-            const minTime = string(Math.floor(Math.random()*60));
-            const secTime = string(Math.floor(Math.random()*60));
-            const msTime = string(Math.floor(Math.random()*100));
-            const difficulty = string(Math.floor(Math.random()*4)+1);
+            const minTime = String(Math.floor(Math.random()*60));
+            const secTime = String(Math.floor(Math.random()*60));
+            const msTime = String(Math.floor(Math.random()*100));
+            const difficulty = String(Math.floor(Math.random()*4)+2);
             const fullDiff = difficulty + 'x5';
             const time = minTime + ':' + secTime + '.' + msTime; 
             const date = new Date().toLocaleDateString();

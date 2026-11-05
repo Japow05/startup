@@ -1,10 +1,15 @@
 import React from 'react';
-import './play.css'
+//import './play.css'
+import { Players } from './players';
+import { MemoryGame } from './memorygame';
 
-export function Play() {
+export function Play(props) {
     return (
         <main className="bg-primary-subtle text-primary-emphasis">
-            <div className="players">
+            <Players userName={props.userName} />
+            <MemoryGame userName={props.userName} />
+
+            {/* <div className="players">
                 Player:
                 <span className="player-name">Anonymous Player</span>
                 <div id="player-messages">
@@ -73,7 +78,7 @@ export function Play() {
                         </td>
                     </tr>
                 </table>
-            </div>
+            </div> */}
 
 
         </main>
