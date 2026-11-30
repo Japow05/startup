@@ -20,7 +20,7 @@ function App() {
         <div className="body bg-primary text-light lato-regular">
             <header className="container-fluid">
                     <nav className="navbar fixed-top navbar-dark">
-                        <div className="navbar-brand">Memory Madness</div>
+                        <div className="navbar-brand">Aim Trainer</div>
                         <menu className="navbar-nav">
                             <li className="nav-item">
                                 <NavLink className="nav-link active" to="">Home</NavLink>

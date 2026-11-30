@@ -6,13 +6,13 @@ export function About() {
             <div id="picture" className="picture-box"><img width="200px" src="designPicture.png" alt="Example drawing of the Memory Madness game"/></div>
 
             <p>
-                Memory madness is a memory game in which you memorize the order of a set of buttons, and repeat the order back. There are many
-                difficulty options to choose from from a 2x5 grid to a 5x5.
+                Aim Training (The artist formerly known as Memory Madness) is a game in which a random array of 10 to 25 buttons is shown on screen,
+                and one must click the buttons in order as fast as possible.
             </p>
 
             <p>
-                The name Memory Madness is something that I just made up and is not tied to any existing corporate trademark.
-                It is a very cheesy name and will likely be subject to change as of whenever I feel like it.
+                I changed the style of the game when I had delayed this project a little too long, and think that this is just as
+                helpful.
             </p>
         </main>
     )
