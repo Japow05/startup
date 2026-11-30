@@ -15,8 +15,6 @@ export function MemoryGame(props) {
 
 
     const [buttons, setbuttons] = React.useState([]);
-    const [allowPlayer, setAllowPlayer] = React.useState(false);
-    const [nextExpected, setNextExpected] = React.useState(1);
     const [difficulty, setDifficulty] = React.useState(2);
 
 
@@ -33,6 +31,8 @@ export function MemoryGame(props) {
         }
         setbuttons(buttonArray);
         currentButton = 1;
+        
+        GameNotifier.broadcastEvent(userName, GameEvent.Start, {});
     };
 
     async function checkButton(buttonId) {
@@ -40,6 +40,8 @@ export function MemoryGame(props) {
             currentButton++;
             if (currentButton > buttons.length) {
                 finishsound.play();
+                GameNotifier.broadcastEvent(userName, GameEvent.End, {diff: String(difficulty) + 'x5'});
+                setbuttons([]);
             }
             correctsound.pause();
             correctsound.currentTime = 0;
@@ -69,8 +71,8 @@ export function MemoryGame(props) {
                 <Button variant='primary' onClick = {() => playgame()} >
                     New Game
                 </Button>
-                <div style={{display: 'grid', gridTemplateColumns:'repeat(5, 1fr)', gap:'8px', maxWidth:'400px', maxHeight:'400px'}}>
-                {buttons.map((btn) => <button key={buttons.index} onClick={() => checkButton(btn)}>{btn}</button>)}
+                <div style={{display: 'grid', gridTemplateColumns:'repeat(5, 1fr)', gap:'8px', maxWidth:'500px', maxHeight:'500px'}}>
+                {buttons.map((btn) => <button style={{width:'75px', height:'75px'}} key={buttons.index} onClick={() => checkButton(btn)}>{btn}</button>)}
                 </div>
             </div>
         </div>
