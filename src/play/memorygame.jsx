@@ -72,6 +72,7 @@ export function MemoryGame(props) { //Gonna be completely honest, this code is g
                 finishsound.current.play();
                 GameNotifier.broadcastEvent(userName, GameEvent.End, {name: userName, time:gameTime(elapsedTime.current), diff: String(currDiff.current) + 'x5'});
                 setbuttons([]);
+                savescore(elapsedTime.current);
                 return;
             }
             correctsound.current.pause();
@@ -86,8 +87,39 @@ export function MemoryGame(props) { //Gonna be completely honest, this code is g
         }
     };
 
+    function savescore(time) {
+        const date = new Date().toLocaleDateString();
+        const newScore = { name: userName, score: time, time: gameTime(time), date: date, diff: currDiff.current};
 
+        updateScoresLocal(newScore);
+    }
 
+    function updateScoresLocal(newScore) {
+        let scores = [];
+        const scoresText = localStorage.getItem('score' + String(newScore.diff) + 'x5');
+        if (scoresText) {
+            scores = JSON.parse(scoresText);
+        }
+
+        let found = false;
+        for (const [i, prevTime] of scores.entries()) {
+            if (newScore.score < prevTime.score) {
+                scores.splice(i, 0, newScore);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            scores.push(newScore);
+        }
+
+        if (scores.length > 5) {
+            scores.length = 5;
+        }
+
+        localStorage.setItem('score' + String(newScore.diff) + 'x5', JSON.stringify(scores));
+    }
 
 
 

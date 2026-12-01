@@ -1,25 +1,49 @@
 import React from 'react';
 
 export function Scores() {
-    const [scores, setScores] = React.useState([]);
+    const [score2x5, setScore2x5] = React.useState([]);
+    const [score3x5, setScore3x5] = React.useState([]);
+    const [score4x5, setScore4x5] = React.useState([]);
+    const [score5x5, setScore5x5] = React.useState([]);
 
     React.useEffect(() => {
-        const scoresText = localStorage.getItem('scores');
+        const scoresText = localStorage.getItem('score2x5');
         if (scoresText) {
-            setScores(JSON.parse(scoresText));
+            setScore2x5(JSON.parse(scoresText));
         }
     }, []); 
 
-    const score2x5 = [];
-    const score3x5 = [];
-    const score4x5 = [];
-    const score5x5 = [];
+    React.useEffect(() => {
+        const scoresText = localStorage.getItem('score3x5');
+        if (scoresText) {
+            setScore3x5(JSON.parse(scoresText));
+        }
+    }, []);
+    
+    React.useEffect(() => {
+        const scoresText = localStorage.getItem('score4x5');
+        if (scoresText) {
+            setScore4x5(JSON.parse(scoresText));
+        }
+    }, []);
 
-    if (scores.length) {
-        for (const [i, score] of scores.entries()) {
-            score2x5.push(
+    React.useEffect(() => {
+        const scoresText = localStorage.getItem('score5x5');
+        if (scoresText) {
+            setScore5x5(JSON.parse(scoresText));
+        }
+    }, []);
+
+    const row2x5 = [];
+    const row3x5 = [];
+    const row4x5 = [];
+    const row5x5 = [];
+
+    if (score2x5.length) {
+        for (const [i, score] of score2x5.entries()) {
+            row2x5.push(
                 <tr key={i}>
-                    <td>{i}</td>
+                    <td>{i+1}</td>
                     <td>{score.name.split('@')[0]}</td>
                     <td>{score.time}</td>
                     <td>{score.date}</td>
@@ -28,18 +52,18 @@ export function Scores() {
         }
     }
     else {
-        score2x5.push(
+        row2x5.push(
             <tr key='0'>
                 <td colSpan='4'>No times for this difficulty. Try adding your own!</td>
             </tr>
         );
     }
 
-    if (scores.length) {
-        for (const [i, score] of scores.entries()) {
-            score3x5.push(
+    if (score3x5.length) {
+        for (const [i, score] of score3x5.entries()) {
+            row3x5.push(
                 <tr key={i}>
-                    <td>{i}</td>
+                    <td>{i+1}</td>
                     <td>{score.name.split('@')[0]}</td>
                     <td>{score.time}</td>
                     <td>{score.date}</td>
@@ -48,18 +72,18 @@ export function Scores() {
         }
     }
     else {
-        score3x5.push(
+        row3x5.push(
             <tr key='0'>
                 <td colSpan='4'>No times for this difficulty. Try adding your own!</td>
             </tr>
         );
     }
 
-if (scores.length) {
-        for (const [i, score] of scores.entries()) {
-            score4x5.push(
+if (score4x5.length) {
+        for (const [i, score] of score4x5.entries()) {
+            row4x5.push(
                 <tr key={i}>
-                    <td>{i}</td>
+                    <td>{i+1}</td>
                     <td>{score.name.split('@')[0]}</td>
                     <td>{score.time}</td>
                     <td>{score.date}</td>
@@ -68,18 +92,18 @@ if (scores.length) {
         }
     }
     else {
-        score4x5.push(
+        row4x5.push(
             <tr key='0'>
                 <td colSpan='4'>No times for this difficulty. Try adding your own!</td>
             </tr>
         );
     }
 
-    if (scores.length) {
-        for (const [i, score] of scores.entries()) {
-            score5x5.push(
+    if (score5x5.length) {
+        for (const [i, score] of score5x5.entries()) {
+            row5x5.push(
                 <tr key={i}>
-                    <td>{i}</td>
+                    <td>{i+1}</td>
                     <td>{score.name.split('@')[0]}</td>
                     <td>{score.time}</td>
                     <td>{score.date}</td>
@@ -88,7 +112,7 @@ if (scores.length) {
         }
     }
     else {
-        score5x5.push(
+        row5x5.push(
             <tr key='0'>
                 <td colSpan='4'>No times for this difficulty. Try adding your own!</td>
             </tr>
@@ -107,7 +131,7 @@ if (scores.length) {
                     <th>Date</th>
                 </tr>
                 </thead>
-                <tbody id='scores'>{score2x5}</tbody>
+                <tbody id='scores'>{row2x5}</tbody>
             </table>
             <div>3x5</div>
             <table className='table table-primary table-striped'>
@@ -119,7 +143,7 @@ if (scores.length) {
                     <th>Date</th>
                 </tr>
                 </thead>
-                <tbody id='scores'>{score3x5}</tbody>
+                <tbody id='scores'>{row3x5}</tbody>
             </table>
             <div>4x5</div>
             <table className='table table-primary table-striped'>
@@ -131,7 +155,7 @@ if (scores.length) {
                     <th>Date</th>
                 </tr>
                 </thead>
-                <tbody id='scores'>{score4x5}</tbody>
+                <tbody id='scores'>{row4x5}</tbody>
             </table>
             <div>5x5</div>
             <table className='table table-primary table-striped'>
@@ -143,7 +167,7 @@ if (scores.length) {
                     <th>Date</th>
                 </tr>
                 </thead>
-                <tbody id='scores'>{score5x5}</tbody>
+                <tbody id='scores'>{row5x5}</tbody>
             </table>
         </main>
     );
