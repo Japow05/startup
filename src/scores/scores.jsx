@@ -7,31 +7,35 @@ export function Scores() {
     const [score5x5, setScore5x5] = React.useState([]);
 
     React.useEffect(() => {
-        const scoresText = localStorage.getItem('score2x5');
-        if (scoresText) {
-            setScore2x5(JSON.parse(scoresText));
-        }
+        fetch('/api/score2x5')
+            .then((response) => response.json())
+            .then((scores) => {
+                setScore2x5(scores);
+            });
     }, []); 
 
     React.useEffect(() => {
-        const scoresText = localStorage.getItem('score3x5');
-        if (scoresText) {
-            setScore3x5(JSON.parse(scoresText));
-        }
+        fetch('/api/score3x5')
+            .then((response) => response.json())
+            .then((scores) => {
+                setScore3x5(scores);
+            });
     }, []);
     
     React.useEffect(() => {
-        const scoresText = localStorage.getItem('score4x5');
-        if (scoresText) {
-            setScore4x5(JSON.parse(scoresText));
-        }
+        fetch('/api/score4x5')
+            .then((response) => response.json())
+            .then((scores) => {
+                setScore4x5(scores);
+            });
     }, []);
 
     React.useEffect(() => {
-        const scoresText = localStorage.getItem('score5x5');
-        if (scoresText) {
-            setScore5x5(JSON.parse(scoresText));
-        }
+        fetch('/api/score5x5')
+            .then((response) => response.json())
+            .then((scores) => {
+                setScore5x5(scores);
+            });
     }, []);
 
     const row2x5 = [];
