@@ -20,7 +20,7 @@ export function Players(props) {
         setEvent((prevEvents) => {
             let newEvents = [event, ...prevEvents];
             if (newEvents.length > 5) {
-                newEvents = newEvents.slice(1, 5);
+                newEvents = newEvents.slice(0, 5);
             }
             return newEvents;
         });
