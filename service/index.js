@@ -99,6 +99,30 @@ function setAuthCookie(res, authToken) {
   });
 }
 
+function updateScores(newScore) { // I know theres an easier way to do this but I don't quite know how to pass a string as an array name
+    let diffArray = [score2x5, score3x5, score4x5, score5x5];
+    let index = (newScore.diff - 2)
+
+    let found = false;
+    for (const [i, prevTime] of diffArray[index].entries()) {
+        if (newScore.score < prevTime.score) {
+            diffArray[index].splice(i, 0, newScore);
+            found = true;
+            break;
+            }
+    }
+
+    if (!found) {
+        diffArray[index].push(newScore);
+    }
+
+    if (diffArray[index].length > 5) {
+        diffArray[index].length = 5;
+    }
+
+    return diffArray[index];
+}
+
 app.listen(port, () => {
   console.log(`Listening on port ${port}`);
 });
