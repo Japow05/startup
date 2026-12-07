@@ -87,14 +87,18 @@ export function MemoryGame(props) { //Gonna be completely honest, this code is g
         }
     };
 
-    function savescore(time) {
+    async function savescore(time) {
         const date = new Date().toLocaleDateString();
         const newScore = { name: userName, score: time, time: gameTime(time), date: date, diff: currDiff.current};
 
-        updateScoresLocal(newScore);
+        await fetch('/api/score', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(newScore),
+        });
     }
 
-    function updateScoresLocal(newScore) {
+    /* function updateScoresLocal(newScore) {
         let scores = [];
         const scoresText = localStorage.getItem('score' + String(newScore.diff) + 'x5');
         if (scoresText) {
@@ -119,7 +123,7 @@ export function MemoryGame(props) { //Gonna be completely honest, this code is g
         }
 
         localStorage.setItem('score' + String(newScore.diff) + 'x5', JSON.stringify(scores));
-    }
+    } */
 
 
 
