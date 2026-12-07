@@ -8,7 +8,7 @@ export function MessageDialog(props) {
         <Modal {...props} show={props.message} centered>
             <Modal.Body>{props.message}</Modal.Body>
             <Modal.Footer>
-                <Button onClicl={props.onHide}>Close</Button>
+                <Button onClick={props.onHide}>Close</Button>
             </Modal.Footer>
         </Modal>
     );

@@ -123,6 +123,42 @@ function updateScores(newScore) { // I know theres an easier way to do this but 
     return diffArray[index];
 }
 
+apiRouter.get('/score2x5', verifyAuth, (_req, res) => {
+  res.send(score2x5);
+});
+
+apiRouter.get('/score3x5', verifyAuth, (_req, res) => {
+  res.send(score3x5);
+});
+
+apiRouter.get('/score4x5', verifyAuth, (_req, res) => {
+  res.send(score4x5);
+});
+
+apiRouter.get('/score5x5', verifyAuth, (_req, res) => {
+  res.send(score5x5);
+});
+
+apiRouter.post('/score2x5', verifyAuth, (req, res) => {
+  score2x5 = updateScores(req.body);
+  res.send(score2x5);
+});
+
+apiRouter.post('/score3x5', verifyAuth, (req, res) => {
+  score3x5 = updateScores(req.body);
+  res.send(score3x5);
+});
+
+apiRouter.post('/score4x5', verifyAuth, (req, res) => {
+  score4x5 = updateScores(req.body);
+  res.send(score4x5);
+});
+
+apiRouter.post('/score5x5', verifyAuth, (req, res) => {
+  score5x5 = updateScores(req.body);
+  res.send(score5x5);
+});
+
 app.listen(port, () => {
   console.log(`Listening on port ${port}`);
 });

@@ -91,7 +91,7 @@ export function MemoryGame(props) { //Gonna be completely honest, this code is g
         const date = new Date().toLocaleDateString();
         const newScore = { name: userName, score: time, time: gameTime(time), date: date, diff: currDiff.current};
 
-        await fetch('/api/score', {
+        await fetch('/api/score' + String(newScore.diff) + 'x5', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify(newScore),
