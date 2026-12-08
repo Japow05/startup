@@ -13,7 +13,7 @@ const score5x5coll = db.collection('score5x5');
 (async function testConnection() {
   try {
     await db.command({ ping: 1 });
-    console.log(`Connect to database`);
+    console.log(`Connected to database`);
   } catch (ex) {
     console.log(`Unable to connect to database with ${url} because ${ex.message}`);
     process.exit(1);
@@ -56,3 +56,13 @@ function getHighScores(index) {
   const cursor = difficulty[index].find(query, options);
   return cursor.toArray();
 }
+
+module.exports = {
+  getUser,
+  getUserByToken,
+  addUser,
+  updateUser,
+  updateUserRemoveAuth,
+  addScore,
+  getHighScores,
+};

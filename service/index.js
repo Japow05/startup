@@ -101,29 +101,33 @@ function setAuthCookie(res, authToken) {
 }
 
 async function updateScores(newScore) { // I know theres an easier way to do this but I don't quite know how to pass a string as an array name
-    let diffArray = [score2x5, score3x5, score4x5, score5x5];
     let index = (newScore.diff - 2)
 
     await DB.addScore(newScore, index);
-    return DB.getHighScores();
+    return DB.getHighScores(index);
 }
 
-apiRouter.get('/score2x5', verifyAuth, async (_req, res) => {
-  const score2x5 = await DB.getHighScores(0)
-  res.send(score2x5);
+apiRouter.get('/score2x5', verifyAuth, async (req, res) => {
+  try {
+    const score2x5 = await DB.getHighScores(0);
+    res.send(score2x5);
+  } catch (err) {
+    console.error('GET /score2x5 failed:', err);
+    next(err);
+  }
 });
 
-apiRouter.get('/score3x5', verifyAuth, async (_req, res) => {
+apiRouter.get('/score3x5', verifyAuth, async (req, res) => {
   const score3x5 = await DB.getHighScores(1);
   res.send(score3x5);
 });
 
-apiRouter.get('/score4x5', verifyAuth, async (_req, res) => {
+apiRouter.get('/score4x5', verifyAuth, async (req, res) => {
   const score4x5 = await DB.getHighScores(2);
   res.send(score4x5);
 });
 
-apiRouter.get('/score5x5', verifyAuth, async (_req, res) => {
+apiRouter.get('/score5x5', verifyAuth, async (req, res) => {
   const score5x5 = await DB.getHighScores(3); 
   res.send(score5x5);
 });
