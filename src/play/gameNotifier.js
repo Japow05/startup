@@ -17,22 +17,26 @@ class GameEventNotifier {
     handlers = [];
 
     constructor() {
-        setInterval(() => {
-            const minTime = String(Math.floor(Math.random()*60));
-            const secTime = String(Math.floor(Math.random()*60));
-            const msTime = String(Math.floor(Math.random()*100));
-            const difficulty = String(Math.floor(Math.random()*4)+2);
-            const fullDiff = difficulty + 'x5';
-            const time = minTime + ':' + secTime + '.' + msTime; 
-            const date = new Date().toLocaleDateString();
-            const userName = 'pleasework';
-            this.broadcastEvent(userName, GameEvent.End, { name: userName, time: time, date: date, diff: fullDiff})
-        }, 5000);
+        let port = window.location.port;
+        const protocol = window.location.protocol == 'http:' ? 'ws' : 'wss';
+        this.socket = new WebSocket(`${protocol}://${window.location.hostname}:${port}/ws`);
+        this.socket.onopen = (event) => {
+            this.receiveEvent(new EventMessage('Aim Trainer', GameEvent.System, { msg: 'connected'}));
+        };
+        this.socket.onclose = (event) => {
+            this.receiveEvent(new EventMessage('Aim Trainer', GameEvent.System, { msg: 'disconnected'}));
+        };
+        this.socket.onmessage = async (msg) => {
+            try {
+                const event = JSON.parse(await msg.data.text());
+                this.receiveEvent(event);
+            } catch {}
+        };
     }
 
     broadcastEvent(from, type, value) {
         const event = new EventMessage(from, type, value);
-        this.receiveEvent(event);
+        this.socket.send(JSON.stringify(event))
     }
 
     addHandler(handler) {
