@@ -31,7 +31,7 @@ class GameEventNotifier {
                 const event = JSON.parse(await msg.data.text());
                 this.receiveEvent(event);
             } catch {}
-        };
+        }
     }
 
     broadcastEvent(from, type, value) {
@@ -41,6 +41,7 @@ class GameEventNotifier {
 
     addHandler(handler) {
         this.handlers.push(handler);
+        this.events.forEach((event) => handler(event));
     }
 
     removeHandler(handler) {
