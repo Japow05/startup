@@ -1,4 +1,4 @@
-# Memory Madness
+# Memory Madness (Now Aim Trainer)
 
 [My Notes](notes.md)
 
