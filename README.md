@@ -4,6 +4,10 @@
 
 My startup is to create a memory game in which a set of squares is labeled with a sequence of numbers, which will then be hidden. The goal of the player is to correctly select the buttons in the correct order, in which case the time taken will be recorded, stored, and shown on leaderboards.
 
+The startup went through a few iterations during the semester. If I were a better person, I could've implemented Memory Madness as given, it would just take a little bit longer to do.
+
+My revised website is similar in that there is an array of buttons that is randomized and that you are to click in order as fast as possible.
+
 
 ### Elevator pitch
 
@@ -47,13 +51,11 @@ I am going to use the required technologies in the following ways.
     - Login
     - Retrieving best times on difficulties
     - Logging new best times on difficulties
-    - Option to log in via a Google account through their login api
+    - Option to log in via a Google account through their login api (something I was unable to do due to time constraints)
 - **DB/Login** - Persistent storage of difficulty and best times for user in a database. Secure login and registration. Anonymous users can still play the game, but will not log the time and difficulty into the leaderboard.
 - **WebSocket** - As a user completes a game, the difficulty and time taken is broadcasted to everybody else on the site.
 
 ## Notes
-
-Bootstrap version 5.3.8 does indeed exist, even though the ai says it doesn't.
 
 ## 🚀 Specification Deliverable
 
@@ -143,9 +145,11 @@ For this deliverable I did the following. I checked the box `[x]` and added a de
 
 For this deliverable I did the following. I checked the box `[x]` and added a description for things I completed.
 
-- [ ] I completed the prerequisites for this deliverable (Simon deployed, GitHub link, Git commits)
-- [ ] **Backend listens for WebSocket connection** - I did not complete this part of the deliverable.
-- [ ] **Frontend makes WebSocket connection** - I did not complete this part of the deliverable.
-- [ ] **Data sent over WebSocket connection** - I did not complete this part of the deliverable.
-- [ ] **WebSocket data displayed** - I did not complete this part of the deliverable.
-- [ ] **Application is fully functional** - I did not complete this part of the deliverable.
+- [X] I completed the prerequisites for this deliverable (Simon deployed, GitHub link, Git commits)
+- [X] **Backend listens for WebSocket connection** - I completed this part of the deliverable.
+- [X] **Frontend makes WebSocket connection** - I completed this part of the deliverable.
+- [X] **Data sent over WebSocket connection** - I completed this part of the deliverable.
+- [X] **WebSocket data displayed** - I completed this part of the deliverable.
+- [X] **Application is fully functional** - This website, while scuffed, is functional and has everything one can ask for.
+
+I completed this website when Interstellar music was playing, very fitting.
