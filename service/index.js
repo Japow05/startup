@@ -3,14 +3,11 @@ const bcrypt = require('bcryptjs');
 const express = require('express');
 const uuid = require('uuid');
 const app = express();
+const DB = require('./database.js');
 
 const authCookieName = 'token';
 
-let users = [];
-let score2x5 = [];
-let score3x5 = [];
-let score4x5 = [];
-let score5x5 = [];
+
 
 const port = process.argv.length > 2 ? process.argv[2] : 4000;
 
@@ -37,6 +34,7 @@ apiRouter.post('/auth/login', async (req, res) => {
   if (user) {
     if (await bcrypt.compare(req.body.password, user.password)) {
       user.token = uuid.v4();
+      await DB.updateUser(user);
       setAuthCookie(res, user.token);
       res.send({ email: user.email });
       return;
@@ -48,7 +46,7 @@ apiRouter.post('/auth/login', async (req, res) => {
 apiRouter.delete('/auth/logout', async (req, res) => {
   const user = await findUser('token', req.cookies[authCookieName]);
   if (user) {
-    delete user.token;
+    await DB.updateUserRemoveAuth(user);
   }
   res.clearCookie(authCookieName);
   res.status(204).end();
@@ -79,7 +77,7 @@ async function createUser(email, password) {
     password: passwordHash,
     token: uuid.v4(),
   };
-  users.push(user);
+  await DB.addUser(user);
 
   return user;
 }
@@ -87,7 +85,10 @@ async function createUser(email, password) {
 async function findUser(field, value) {
   if (!value) return null;
 
-  return users.find((u) => u[field] === value);
+  if (field == 'token') {
+    return DB.getUserByToken(value);
+  }
+  return DB.getUser(value);
 }
 
 function setAuthCookie(res, authToken) {
@@ -99,63 +100,51 @@ function setAuthCookie(res, authToken) {
   });
 }
 
-function updateScores(newScore) { // I know theres an easier way to do this but I don't quite know how to pass a string as an array name
+async function updateScores(newScore) { // I know theres an easier way to do this but I don't quite know how to pass a string as an array name
     let diffArray = [score2x5, score3x5, score4x5, score5x5];
     let index = (newScore.diff - 2)
 
-    let found = false;
-    for (const [i, prevTime] of diffArray[index].entries()) {
-        if (newScore.score < prevTime.score) {
-            diffArray[index].splice(i, 0, newScore);
-            found = true;
-            break;
-            }
-    }
-
-    if (!found) {
-        diffArray[index].push(newScore);
-    }
-
-    if (diffArray[index].length > 5) {
-        diffArray[index].length = 5;
-    }
-
-    return diffArray[index];
+    await DB.addScore(newScore, index);
+    return DB.getHighScores();
 }
 
-apiRouter.get('/score2x5', verifyAuth, (_req, res) => {
+apiRouter.get('/score2x5', verifyAuth, async (_req, res) => {
+  const score2x5 = await DB.getHighScores(0)
   res.send(score2x5);
 });
 
-apiRouter.get('/score3x5', verifyAuth, (_req, res) => {
+apiRouter.get('/score3x5', verifyAuth, async (_req, res) => {
+  const score3x5 = await DB.getHighScores(1);
   res.send(score3x5);
 });
 
-apiRouter.get('/score4x5', verifyAuth, (_req, res) => {
+apiRouter.get('/score4x5', verifyAuth, async (_req, res) => {
+  const score4x5 = await DB.getHighScores(2);
   res.send(score4x5);
 });
 
-apiRouter.get('/score5x5', verifyAuth, (_req, res) => {
+apiRouter.get('/score5x5', verifyAuth, async (_req, res) => {
+  const score5x5 = await DB.getHighScores(3); 
   res.send(score5x5);
 });
 
-apiRouter.post('/score2x5', verifyAuth, (req, res) => {
-  score2x5 = updateScores(req.body);
+apiRouter.post('/score2x5', verifyAuth, async (req, res) => {
+  const score2x5 = await updateScores(req.body);
   res.send(score2x5);
 });
 
-apiRouter.post('/score3x5', verifyAuth, (req, res) => {
-  score3x5 = updateScores(req.body);
+apiRouter.post('/score3x5', verifyAuth, async (req, res) => {
+  const score3x5 = updateScores(req.body);
   res.send(score3x5);
 });
 
-apiRouter.post('/score4x5', verifyAuth, (req, res) => {
-  score4x5 = updateScores(req.body);
+apiRouter.post('/score4x5', verifyAuth, async (req, res) => {
+  const score4x5 = updateScores(req.body);
   res.send(score4x5);
 });
 
-apiRouter.post('/score5x5', verifyAuth, (req, res) => {
-  score5x5 = updateScores(req.body);
+apiRouter.post('/score5x5', verifyAuth, async (req, res) => {
+  const score5x5 = updateScores(req.body);
   res.send(score5x5);
 });
 
